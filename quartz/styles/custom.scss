@@ -1,3 +1,144 @@
 @use "./base.scss";
 
-// put your custom CSS here!
+// ---------------------------------------------------------------
+// "Ink & Paper" — visual layer only, shared with deepankerkoul.com.
+// Colours and fonts live in quartz.config.ts; this file only nudges
+// typography and small details. No components or plugins changed.
+// ---------------------------------------------------------------
+
+body {
+  border-top: 4px solid var(--secondary);
+  font-optical-sizing: auto;
+}
+
+// Body text: a touch larger and warmer for long reading
+article {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--darkgray);
+}
+
+h1, h2, h3, h4 {
+  color: var(--dark);
+  letter-spacing: -0.015em;
+}
+h1.article-title {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+// Wordmark: "Deepanker Koul." with a vermilion full stop, like the main site
+.page-title {
+  font-size: 1.5rem;
+  a { color: var(--dark); }
+  letter-spacing: -0.02em;
+  a::after { content: "."; color: var(--secondary); }
+}
+
+// Links: ink-coloured with a vermilion underline (no tinted background)
+a.internal, a.external {
+  background-color: transparent !important;
+  color: var(--dark);
+  text-decoration: underline;
+  text-decoration-color: var(--secondary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  padding: 0;
+  font-weight: 400;
+  &:hover { color: var(--secondary); }
+}
+
+// Sidebar lists are navigation, not prose: no underlines
+.backlinks a.internal,
+.explorer a,
+.toc a {
+  text-decoration: none;
+}
+.backlinks a.internal { color: var(--darkgray); font-size: 0.95rem; }
+a.internal.broken { text-decoration-style: dotted; color: var(--gray); }
+
+// Small "label" voice in IBM Plex Mono: metadata, breadcrumbs, tags, sidebars
+.content-meta,
+.breadcrumb-container,
+.tags,
+.toc > button h3,
+.backlinks > h3,
+.graph > h3,
+.explorer .folder-title,
+.explorer .title-button h2,
+footer {
+  font-family: var(--codeFont);
+}
+.content-meta, .breadcrumb-container {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.toc > button h3,
+.backlinks > h3,
+.graph > h3,
+.explorer .title-button h2 {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  font-weight: 500 !important;
+}
+
+// Sidebars in the serif, quieter
+.explorer ul li > a,
+.toc ul li a {
+  font-size: 0.92rem;
+  color: var(--gray);
+  &:hover, &.in-view { color: var(--dark); }
+  &.active { color: var(--secondary); opacity: 1; }
+}
+.toc ul li a.in-view { opacity: 1; }
+
+// Tags as quiet mono pills
+a.internal.tag-link {
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  text-decoration: none;
+  border: 1px solid var(--lightgray);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  color: var(--darkgray);
+  &::before { color: var(--secondary); }
+}
+
+// Search box and graph frame match the paper cards on the main site
+.search > .search-button,
+.graph > .graph-outer {
+  border: 1px solid var(--lightgray);
+  border-radius: 4px;
+  background: var(--light);
+}
+.search > .search-button { font-family: var(--codeFont); font-size: 0.8rem; }
+
+// Callouts and blockquotes: left rule in the accent
+blockquote {
+  border-left: 3px solid var(--secondary);
+  font-style: italic;
+}
+
+// Footer: same pill links as the main site
+footer {
+  font-size: 0.75rem;
+  color: var(--gray);
+  ul { gap: 0.5rem; flex-wrap: wrap; }
+  ul li a {
+    text-decoration: none;
+    border: 1px solid var(--lightgray);
+    border-radius: 4px;
+    padding: 0.35rem 0.7rem;
+    color: var(--darkgray);
+    &:hover { border-color: var(--secondary); color: var(--secondary); }
+  }
+}
+
+@media all and (max-width: 800px) {
+  .page-title { font-size: 1.2rem; white-space: nowrap; }
+}
