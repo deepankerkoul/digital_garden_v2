@@ -30,9 +30,9 @@ const config: QuartzConfig = {
       },
       colors: {
         lightMode: {
-          light: "#f7f3ea",
-          lightgray: "#ddd3c1",
-          gray: "#8f8676",
+          light: "#fcfbf9",
+          lightgray: "#e2ded6",
+          gray: "#8c877f",
           darkgray: "#3b3730",
           dark: "#1d1b18",
           secondary: "#b2391c",
