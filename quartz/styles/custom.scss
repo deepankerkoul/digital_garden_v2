@@ -139,6 +139,13 @@ footer {
   }
 }
 
+// Dark mode is plain black and white: the accent rule and underlines go grey
+:root[saved-theme="dark"] {
+  body { border-top-color: var(--lightgray); }
+  a.internal, a.external { text-decoration-color: var(--gray); }
+  .page-title a::after { color: var(--gray); }
+}
+
 @media all and (max-width: 800px) {
   .page-title { font-size: 1.2rem; white-space: nowrap; }
 }
